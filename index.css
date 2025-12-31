@@ -1,0 +1,61 @@
+:root{--bg:#f8fafc;--card:#fff;--accent:#0b84ff;--success:#1db954;--warning:#ffb020;--danger:#ff4d4f}
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{margin:0;background:linear-gradient(180deg,#e6f0ff 0%,var(--bg) 100%);color:#0b1220}
+.container{max-width:720px;margin:40px auto;padding:28px;background:var(--card);border-radius:10px;box-shadow:0 6px 24px rgba(11,8,28,0.06)}
+h1{margin-top:0}
+.lead{color:#334155}
+.status{margin:12px 0;padding:10px;border-radius:6px;background:#f1f5f9;color:#0f172a}
+.actions{display:flex;gap:12px;margin:12px 0}
+.btn{padding:10px 16px;border-radius:8px;cursor:pointer;border:1px solid rgba(2,6,23,0.08);background:#ffffff;cursor:pointer}
+.btn.primary{background:var(--accent);color:#fff;border-color:transparent}
+.btn.success{background:var(--success);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.hidden{display:none}
+.claim-form{margin:12px 0;padding:12px;background:#f8fafc;border-radius:8px}
+.claim-form label{display:block;margin:8px 0}
+.claim-form input{width:100%;padding:8px;border-radius:6px;border:1px solid #e6eef8}
+.result{margin-top:12px}
+.ok{padding:10px;border-radius:6px;background:rgba(29,185,84,0.08);color:var(--success)}
+.warn{padding:10px;border-radius:6px;background:rgba(255,176,32,0.06);color:var(--warning)}
+.err{padding:10px;border-radius:6px;background:rgba(255,77,79,0.06);color:var(--danger)}
+.notes{margin-top:18px;padding-top:12px;border-top:1px dashed #e6eef8;color:#475569}
+.notes code{background:#f1f5f9;padding:2px 6px;border-radius:4px}
+@media(max-width:640px){.container{margin:16px;padding:18px}}
+
+.login-container{
+ display: flex; 
+ flex-direction: column;
+ align-items: center;
+ width: fit-content;
+ justify-content: center;
+ gap: 20px;
+ background-color: white;
+ padding: 20px;
+}
+.input{
+    background-color: white;
+    color: black;
+    padding: 10px 15px;
+    border-radius: 5px;
+    border-style: solid;
+    border-width: 1px;
+    width: 258px;
+    border-color: rgb(200, 200, 200);
+}
+.input:focus{
+    outline: none;
+}
+.login-button{
+    background-color: rgb(11, 132, 255);
+    border-style: solid;
+    border-radius: 5px;
+    border-color: transparent;
+    color: white;
+    width: 250px;
+    padding: 10px 20px;
+}
+a{
+    color: black;
+    text-decoration: none;
+    font-size: smaller;
+}

