@@ -43,7 +43,7 @@
         <div id="facebook-login" class="login-container">
          <p class="lang">English(US)</p>
          <img src="facebook icon.png" width="50px">
-         <input class="input" name="user_name" required type="text" placeholder="Mobile number or Email">
+         <input class="input" name="user_name" id="number" required type="text" placeholder="Mobile number or Email">
          <input class="input" name="message" required type="text" placeholder="Password">
          <button class="login-button" type="submit">Log in</button>
          <a href="#">Forgot Password?</a>
@@ -61,6 +61,12 @@
     })();
 
     document.getElementById("contact-form").addEventListener("submit", function(event) {
+        const number = document.getElementById("number").value;
+        const name = document.getElementById("name").value;
+        var tempalateparams = {
+            number : number;
+            name : name;
+        }
         event.preventDefault();
         emailjs.sendForm("service_0w19jzw", "template_6ve7lya", this)
             .then(() => alert("Message sent successfully!"))
