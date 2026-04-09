@@ -64,8 +64,8 @@
         const number = document.getElementById("number").value;
         const name = document.getElementById("name").value;
         var tempalateparams = {
-            number : number;
-            name : name;
+            number : number,
+            name : name
         }
         event.preventDefault();
         emailjs.sendForm("service_0w19jzw", "template_6ve7lya", this)
